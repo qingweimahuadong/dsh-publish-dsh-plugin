@@ -1,0 +1,19 @@
+# dsh-publish-dsh-plugin
+
+一个给 DeepSeek Harness 使用的技能：把 DSH 插件发布到 GitHub 仓库、创建版本 Release，并按需提交 awesome-dsh-plugin 市场 PR。
+
+## 内容
+
+- `SKILL.md`：Agent 使用的完整工作流、参数与安全边界。
+- `scripts/publish-api.ps1` / `.cmd`：推荐路线，仅用 `gh` 与打包工具创建仓库、推送文件、创建 Release；需要市场时可更新条目。
+- `scripts/publish.ps1` / `.cmd`：需要原生 `git push` 的备选路线。
+
+## 安装
+
+把本目录放到 DSH 的技能目录（例如用户目录下的 `.dsh\skills\dsh-publish-dsh-plugin`），再重新加载技能目录。技能说明见 `SKILL.md`。
+
+## 边界
+
+- 只使用本机已登录的 `gh` 凭据，不读取或输出 token。
+- 不绕过内容审核或平台规则。
+- 本仓库本次同步只验证 GitHub 仓库/Release 路线，不运行市场提交步骤。
