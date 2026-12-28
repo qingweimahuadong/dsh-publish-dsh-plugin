@@ -125,7 +125,8 @@ gh release view v<version> --repo <owner>/<repo> --json assets
 ### DSH 0.4.0-rc.1 兼容性（2026-12-28）
 
 - 技能在 DSH Desktop 0.4.0-rc.1 可被发现/加载；脚本只依赖 `gh` 与打包工具，不调用 DSH 插件 API，因此不涉及工作区、会话或引擎接口迁移。
-- 发布前仍须确认 `dsh.bundle.patch` 存在；本次仅同步 GitHub 仓库与 Release，不运行市场 PR 步骤。
+- 发布前仍须确认 `dsh.bundle.patch` 存在。已在 DSH 0.4.0-rc.1 上验证 GitHub 仓库/Release 路线，以及已上架条目的更新 PR 路线：保留上游现有安全披露，只更新版本相关措辞与 tarball；脚本自动生成的“Add …” PR 标题/正文在创建后改为准确的版本更新说明。
+- 市场条目若含 `Note: `，脚本的 YAML 防护会拒绝该英文描述；改成等价的 `Note that …` 保留披露含义后再提交，不要删除披露。
 
 ### 在 DSH 0.3.0-rc.4 上实测（2026-12-19）
 
