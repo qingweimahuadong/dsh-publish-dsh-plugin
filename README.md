@@ -2,6 +2,8 @@
 
 一个给 DeepSeek Harness 使用的技能：把 DSH 插件发布到 GitHub 仓库、创建版本 Release，并按需提交 awesome-dsh-plugin 市场 PR。
 
+当前版本：**v1.0.2（2026-12-31）**，已在 DSH Desktop **0.4.0-rc.2** 上复核。
+
 ## 内容
 
 - `SKILL.md`：Agent 使用的完整工作流、参数与安全边界。
@@ -16,4 +18,4 @@
 
 - 只使用本机已登录的 `gh` 凭据，不读取或输出 token。
 - 不绕过内容审核或平台规则。
-- 本仓库本次同步只验证 GitHub 仓库/Release 路线，不运行市场提交步骤。
+- GitHub 仓库/Release 路线与已上架条目的市场更新 PR 流程均已验证；具体步骤和注意事项见 `SKILL.md`。

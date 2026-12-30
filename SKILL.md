@@ -122,7 +122,14 @@ gh release view v<version> --repo <owner>/<repo> --json assets
 - 合并后 README/网站自动重建，市场通常一天内收录；
 - 发新版：用路线 B `-AllowUpdate`（自动更新已有开放 PR），或只改条目里的 `tarball`。
 
-### DSH 0.4.0-rc.1 兼容性（2026-12-28）
+### DSH 0.4.0-rc.2 兼容性（2026-12-31）
+
+- 技能在 DSH Desktop 0.4.0-rc.2 可被发现/加载；脚本只依赖 `gh` 与打包工具，不调用 DSH 插件 API，因此不涉及工作区、会话或引擎接口迁移。
+- rc.2 的官方变更（新建文本文件默认权限、部分回合的分叉按钮显示）不影响仓库、Release 或市场 PR 流程。
+- 上一轮 rc.1 的四个市场更新 PR 已合并；再次运行 `-AllowUpdate` 时因为不再有开放 PR，脚本会从最新 upstream `main` 重建分支并新建一条 PR。创建后仍须用 `gh pr edit` 把自动生成的 “Add …” 标题/正文改为准确的版本更新说明。
+- 已合并条目的当前英文/中文描述必须从 upstream 实时读取并保留（只更新版本措辞和 tarball）；若英文里有 `Note: `，改成等价的 `Note that …` 保留披露，不要删掉安全提示。
+
+### DSH 0.4.0-rc.1 验证记录（2026-12-28）
 
 - 技能在 DSH Desktop 0.4.0-rc.1 可被发现/加载；脚本只依赖 `gh` 与打包工具，不调用 DSH 插件 API，因此不涉及工作区、会话或引擎接口迁移。
 - 发布前仍须确认 `dsh.bundle.patch` 存在。已在 DSH 0.4.0-rc.1 上验证 GitHub 仓库/Release 路线，以及已上架条目的更新 PR 路线：保留上游现有安全披露，只更新版本相关措辞与 tarball；脚本自动生成的“Add …” PR 标题/正文在创建后改为准确的版本更新说明。
